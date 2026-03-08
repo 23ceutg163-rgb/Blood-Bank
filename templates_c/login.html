@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Login - Blood Bank Management System</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .ch1 {
+            display: block;
+            text-align: center;
+            margin-top: 50px;
+            font-size: 35px;
+        }
+
+        .login-container {
+            display: block;
+            border: 1px solid #001;
+            border-radius: 20px;
+            margin: 80px auto;
+            padding: 30px;
+            max-width: 550px;
+            box-shadow: 0 0 5px black;
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .login-container label {
+            font-size: 20px;
+        }
+
+        .login-container input[type="text"],
+        .login-container input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .login-container button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #da1e37;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+       
+
+        .link a {
+            text-decoration: none;
+            color: #dd0a26;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 20px;
+            background-color: #da1e37;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 18px;
+            text-align: center;
+            margin-left: 150px;
+        }
+        
+        .btn:hover {
+            background-color: #b5192f;
+        }
+
+    </style>
+</head>
+<body>
+
+
+    <section class="section" id="login">
+        <div class="login-container">
+            <h1 class="ch1">Login</h1>
+            
+            <form action="{% url 'login' %}" method="POST">
+                {% if error %}
+                <p style="color:red">{{ error }}</p>
+            {% endif %}
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Login</button>
+            </form>
+
+            <div class="link">
+                <p>Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+            </div>
+            <div class="home-button">
+                <a href="{% url 'home' %}" class="btn">Back to Home Page</a>
+            </div>
+        </div>
+    </section>
+
+
+</body>
+</html>

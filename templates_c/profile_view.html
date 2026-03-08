@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - Blood Bank Management System</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f7f7f7;
+            padding: 0;
+        }
+
+         /* Sidebar styles */
+         .sidebar {
+            width: 250px;
+            background: #da1e37;
+            padding: 20px;
+            position: fixed;
+            height: 100%;
+            color: white;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .sidebar a i {
+            margin-right: 10px;
+        }
+
+        .sidebar a:hover {
+            background: white;
+            color: #da1e37;
+        }
+
+        .content {
+            margin-left: 270px;
+            padding: 20px;
+        }
+
+        .profile-header {
+            background-color: #da1e37;
+            color: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .profile-header h1 {
+            font-size: 2rem;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        .user-avatar {
+            width: 120px; /* Adjust size as needed */
+            height: 120px;
+            border-radius: 50%; /* Makes it circular */
+            object-fit: cover; /* Ensures the image fits properly */
+            border: 3px solid white; /* Optional: Adds a white border */
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h3 class="text-center">Menu</h3>
+
+        {% if donor %}<br>
+        <a href="{% url 'donor_dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="{% url 'profile_view' %}"><i class="fas fa-user"></i> Profile</a>
+        <a href="{% url 'search_blood_banks' %}"><i class="fas fa-search"></i>Search Blood Banks</a>
+        {% endif %}
+
+        {% if recipient %}<br>
+        <a href="{% url 'recipient_dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="{% url 'profile_view' %}"><i class="fas fa-user"></i> Profile</a>
+        <a href="{% url 'available_blood_donations' %}"><i class="fas fa-heartbeat"></i> Available Blood</a>
+        <a href="{% url 'create_request' %}"><i class="fas fa-plus-circle"></i> Create Request</a>
+        <a href="{% url 'request_list' %}"><i class="fas fa-list"></i> Blood Requests</a>
+        {% endif %}
+
+        {% if staff %}<br>
+        <a href="{% url 'staff_dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="{% url 'profile_view' %}"><i class="fas fa-user"></i> Profile</a>
+        <a href="{% url 'blood_inventory_list' %}"><i class="fas fa-warehouse"></i> Blood Inventory</a>
+        <a href="{% url 'blood_donations_list' %}"><i class="fas fa-tint"></i> Blood Donations</a>
+        <a href="{% url 'all_request_list' %}"><i class="fas fa-clipboard-list"></i> Blood Requests</a>
+        <a href="{% url 'appointment_success' %}"><i class="fas fa-calendar-check"></i> Appointments</a>
+        {% endif %}
+
+        <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <div class="profile-header">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgB730p0ChSl_CNr5N6n05AGzEtEAhFypOFg&s" alt="User Avatar" class="user-avatar">
+            <h1>{{ user.username }}</h1>
+            {% if donor %}
+            <p>Donor Profile</p>
+            {% elif recipient %}
+            <p>Recipient Profile</p>
+            {% elif staff %}
+            <p>Staff Profile</p>
+            {% endif %}
+        </div>
+
+        <div class="container mt-4">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="card">
+                        <div class="card-body">
+                            {% if donor %}
+                            <h3>Donor Profile</h3>
+                            <ul>
+                                <li><strong> Name : </strong> {{ donor.name }}</li>
+                                <li><strong> Email : </strong> {{ donor.user.email }}</li>
+                                <li><strong> Contact : </strong> {{ donor.contact_number }}</li>
+                                <li><strong> Age : </strong> {{ donor.age }}</li>
+                                <li><strong> Address : </strong> {{ donor.address }}</li>
+                                <li><strong> Date Of Birth : </strong> {{ donor.date_of_birth }}</li>
+                                <li><strong> Blood-Type : </strong> {{ donor.blood_type }}</li>
+                                <li><strong> Last Donation Date : </strong> {{ donor.last_donation_date }}</li>
+                                <li><strong> Health-Condition : </strong> {{ donor.health_conditions }}</li>
+                                <li><strong> Donation Availability : </strong> {{ donor.donation_availability }}</li>
+                            </ul>
+                            {% elif recipient %}
+                            <h3>Recipient Profile</h3>
+                            <ul>
+                                <li><strong> Name : </strong> {{ recipient.name }}</li>
+                                <li><strong> Email : </strong> {{ recipient.user.email }}</li>
+                                <li><strong> Contact : </strong> {{ recipient.contact_number }}</li>
+                                <li><strong> Age : </strong> {{ recipient.age }}</li>
+                                <li><strong> Address : </strong> {{ recipient.address }}</li>
+                                <li><strong> Date Of Birth : </strong> {{ recipient.date_of_birth }}</li>
+                                <li><strong> Blood-Type : </strong> {{ recipient.blood_group }}</li>
+                                <li><strong> Medical-Condition : </strong> {{ recipient.medical_condition }}</li>
+                            </ul>
+                            {% elif staff %}
+                            <h3>Staff Profile</h3>
+                            <ul>
+                                <li><strong> Name : </strong> {{ staff.name }}</li>
+                                <li><strong> Email : </strong> {{ staff.user.email }}</li>
+                                <li><strong> Contact : </strong> {{ staff.contact_number }}</li>
+                                <li><strong> Age : </strong> {{ staff.age }}</li>
+                                <li><strong> Address : </strong> {{ staff.address }}</li>
+                                <li><strong> Date Of Birth : </strong> {{ staff.date_of_birth }}</li>
+                                <li><strong> Role : </strong> {{ staff.role }}</li>
+                                <li><strong> Shift : </strong> {{ staff.shift }}</li>
+                            </ul>
+                            {% endif %}
+
+                            <div class="text-center mt-4">
+                                <a href="{% url 'profile_update' %}" class="btn btn-success">Edit Profile</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

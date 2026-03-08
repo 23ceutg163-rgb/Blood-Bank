@@ -1,0 +1,21 @@
+<!-- update_request_status.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Request Status</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Update Status for Request #{{ blood_request.id }}</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Update Status</button>
+        </form>
+        <a href="{% url 'all_request_list' %}" class="btn btn-secondary mt-3">Back to All Requests</a>
+    </div>
+</body>
+</html>

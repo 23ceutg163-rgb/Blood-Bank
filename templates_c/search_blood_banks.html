@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Blood Banks</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f7f7f7;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar {
+            width: 250px;
+            position: fixed;
+            height: 100%;
+            background-color: #da1e37;
+            padding-top: 20px;
+            color: white;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #da1e37;
+            padding: 20px;
+            position: fixed;
+            height: 100%;
+            color: white;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: white;
+            color: #da1e37;
+        }
+
+
+        .content {
+            margin-left: 270px;
+            padding: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .search-box button {
+            padding: 10px;
+            background-color: #da1e37;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        .blood-bank-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .blood-bank-list li {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .blood-bank-list a {
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            color: #da1e37;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h3 class="text-center">Menu</h3><br>
+        <a href="{% url 'donor_dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="{% url 'profile_view' %}"><i class="fas fa-user"></i> Profile</a>
+        <a href="{% url 'search_blood_banks' %}"><i class="fas fa-search"></i> Search Blood Banks</a>
+        <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <h1>Search for Blood Banks</h1>
+        <form method="get" class="search-box">
+            <input type="text" name="q" value="{{ query }}" placeholder="Search by name or location">
+            <button type="submit"><i class="fas fa-search"></i> Search</button>
+        </form>
+
+        <h2>Available Blood Banks</h2>
+        <ul class="blood-bank-list">
+            {% for bank in blood_banks %}
+                <li>
+                    <a href="{% url 'book_appointment' bank.id %}">
+                        <i class="fas fa-hospital"></i> {{ bank.name }} - {{ bank.location }}
+                    </a>
+                </li>
+            {% empty %}
+                <li>No blood banks found.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

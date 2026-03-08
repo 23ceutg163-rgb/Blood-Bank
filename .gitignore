@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django
+*.log
+local_settings.py
+
+# SQLite database (don’t commit dev DB)
+db.sqlite3
+
+# Virtual environments
+.venv/
+env/
+venv/
+ENV/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Static/media (if generated)
+staticfiles/
+media/
+
+# Migrations cache
+**/migrations/__pycache__/
